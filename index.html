@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pranoti Ambat — UI/UX & Brand Designer</title>
   <style>
-    /* Reset & Base Typography */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -35,7 +34,7 @@
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -100,7 +99,7 @@
       background: radial-gradient(circle at 85% 20%, rgba(79, 70, 229, 0.25), transparent 50%),
                   linear-gradient(180deg, #0b0f19 0%, #111827 100%);
       color: #ffffff;
-      padding: 88px 0 80px;
+      padding: 84px 0 76px;
     }
 
     .status-pill {
@@ -134,7 +133,7 @@
     .hero p {
       color: #94a3b8;
       font-size: 1.08rem;
-      max-width: 620px;
+      max-width: 640px;
       margin-bottom: 32px;
     }
 
@@ -146,7 +145,7 @@
 
     .btn {
       display: inline-block;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.92rem;
@@ -214,25 +213,36 @@
       font-size: 0.98rem;
     }
 
-    /* Featured Case Study */
+    /* Featured Case Study Container */
     .case-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 36px;
       margin-top: 24px;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 36px;
-      align-items: center;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .case-info {
+      max-width: 640px;
     }
 
     .badge-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .tag {
@@ -244,38 +254,137 @@
       border-radius: 6px;
     }
 
-    .case-card h3 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 12px;
+    .case-info h3 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
 
-    .case-card p {
+    .case-info p {
       color: var(--text-muted);
-      margin-bottom: 24px;
+      font-size: 0.96rem;
     }
 
     .case-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      align-items: center;
     }
 
-    .app-frame {
-      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
-      border: 1px solid #e0e7ff;
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
+    /* 13-Screen Mobile App Flow Strip */
+    .flow-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
     }
 
-    .app-frame img {
-      max-width: 100%;
-      max-height: 360px;
-      border-radius: 10px;
+    .flow-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .flow-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .scroll-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-weight: 700;
       cursor: pointer;
-      display: block;
-      margin: 0 auto;
+      transition: all 0.2s;
+    }
+
+    .scroll-btn:hover {
+      background: var(--text-main);
+      color: #ffffff;
+    }
+
+    .screens-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 14px;
+    }
+
+    .screens-track::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .screens-track::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+
+    .screens-track::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .screen-card {
+      flex: 0 0 210px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .screen-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      border-color: #c7d2fe;
+    }
+
+    .screen-step {
+      display: inline-block;
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .screen-step.animated {
+      background: var(--accent);
+    }
+
+    .phone-frame {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .screen-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
     }
 
     /* Campaign Header & Filter Buttons */
@@ -339,7 +448,6 @@
       box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
     }
 
-    /* Studio Image Stage — Prevents Tall/Wide Cropping */
     .img-box {
       background-color: #eef1f6;
       height: 250px;
@@ -541,13 +649,9 @@
       object-fit: contain;
     }
 
-    /* Responsive Breakpoints */
     @media (max-width: 960px) {
       .grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-      .case-card {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -557,6 +661,9 @@
       }
       .nav-links a:not(.btn-resume) {
         display: none;
+      }
+      .case-card {
+        padding: 24px;
       }
     }
   </style>
@@ -568,7 +675,7 @@
     <div class="container nav-inner">
       <a href="#" class="brand">Pranoti Ambat</a>
       <div class="nav-links">
-        <a href="#uiux">UI/UX App</a>
+        <a href="#uiux">Mobile App UI/UX</a>
         <a href="#campaign">Visual Campaign</a>
         <a href="#skills">Skills</a>
         <a href="Pranoti_Ambat_Resume.pdf" target="_blank" class="btn-resume">Resume ↗</a>
@@ -581,45 +688,172 @@
     <div class="container">
       <div class="status-pill">
         <span class="dot"></span>
-        <span>open to UI/UX Design & Frontend Development internships and entry-level roles and work</span>
+        <span>Open to UI/UX Design & Frontend Internships and Entry-Level Roles</span>
       </div>
       <h1>UI/UX Designer &<br>Frontend Web Developer</h1>
       <p>
         B.Tech Computer Science student crafting intuitive mobile app experiences, interactive Figma prototypes, and cohesive brand identity systems from wireframe to code.
       </p>
       <div class="hero-actions">
-        <a href="#uiux" class="btn btn-primary">View Mobile App Case Study</a>
-        <a href="#campaign" class="btn btn-ghost">Explore Brand Campaign (12)</a>
+        <a href="#uiux" class="btn btn-primary">Explore Nike App Case Study (13 Screens)</a>
+        <a href="#campaign" class="btn btn-ghost">View Brand Campaign (12)</a>
       </div>
     </div>
   </header>
 
   <!-- Featured UI/UX Mobile App Case Study -->
-    <!-- Featured UI/UX Mobile App Case Study -->
   <section id="uiux">
     <div class="container">
       <span class="kicker">Featured Product Design</span>
       <h2 class="section-title">Mobile App UI/UX Case Study</h2>
 
       <div class="case-card">
-        <div>
-          <div class="badge-row">
-            <span class="tag">Figma</span>
-            <span class="tag">Wireframing</span>
-            <span class="tag">Interactive Prototyping</span>
-            <span class="tag">Information Architecture</span>
+        <div class="case-header">
+          <div class="case-info">
+            <div class="badge-row">
+              <span class="tag">Figma</span>
+              <span class="tag">Wireframing</span>
+              <span class="tag">Interactive Prototyping</span>
+              <span class="tag">Smart Animate</span>
+              <span class="tag">User Flows</span>
+            </div>
+            <h3>Nike Mobile Shopping App — End-to-End UI/UX</h3>
+            <p>
+              Designed a complete 13-screen mobile e-commerce flow—from an animated logo-to-login onboarding sequence and streamlined bottom-tab navigation to product discovery, cart, order summary, address management, payment, and real-time order tracking.
+            </p>
           </div>
-          <h3>Nike Mobile Shopping App — UI/UX</h3>
-          <p>
-            Redesigned a clutter-free mobile shopping experience featuring a 4-tab bottom navigation bar, streamlined category discovery, product detail screens, and interactive micro-interactions from low-fidelity wireframes to a clickable Figma prototype.
-          </p>
           <div class="case-actions">
             <a href="https://figma.com" target="_blank" class="btn btn-primary">Interactive Prototype ↗</a>
-            <a href="https://www.figma.com/design/cDoPHIO9EoezFcp8wR1e9Z/Nike-Mobile-Shopping-App-%E2%80%94-UI-UX-Case-Study?node-id=0-1&t=gb2kDmPWS8tzIP05-1" target="_blank" class="btn btn-outline">View Figma Wireframes ↗</a>
+            <a href="https://figma.com" target="_blank" class="btn btn-outline">View Figma Wireframes ↗</a>
           </div>
         </div>
-        <div class="app-frame">
-          <img src="images/app-showcase.png" alt="Nike Mobile Shopping App Wireframes and UI" onclick="openPreview(this.src, this.alt)">
+
+        <!-- Interactive 13-Screen Sequence Carousel -->
+        <div class="flow-bar">
+          <span class="flow-label">Complete 13-Screen User Journey (Click any screen to zoom)</span>
+          <div class="flow-controls">
+            <button class="scroll-btn" onclick="scrollScreens(-460)" aria-label="Scroll Left">←</button>
+            <button class="scroll-btn" onclick="scrollScreens(460)" aria-label="Scroll Right">→</button>
+          </div>
+        </div>
+
+        <div class="screens-track" id="screensTrack">
+          <!-- 01. Landing & Login (GIF) -->
+          <div class="screen-card" onclick="openPreview('images/app-01-splash.gif', '01. Animated Splash & Login Screen')">
+            <span class="screen-step animated">01 • Animated</span>
+            <div class="phone-frame">
+              <img src="images/app-01-splash.gif" alt="01. Landing Page with Login">
+            </div>
+            <div class="screen-name">Landing & Login</div>
+          </div>
+
+          <!-- 02. Home -->
+          <div class="screen-card" onclick="openPreview('images/app-02-home.png', '02. Home Screen')">
+            <span class="screen-step">02</span>
+            <div class="phone-frame">
+              <img src="images/app-02-home.png" alt="02. Home Screen">
+            </div>
+            <div class="screen-name">Home</div>
+          </div>
+
+          <!-- 03. Search -->
+          <div class="screen-card" onclick="openPreview('images/app-03-search.png', '03. Search & Discovery Screen')">
+            <span class="screen-step">03</span>
+            <div class="phone-frame">
+              <img src="images/app-03-search.png" alt="03. Search Screen">
+            </div>
+            <div class="screen-name">Search</div>
+          </div>
+
+          <!-- 04. Product Details -->
+          <div class="screen-card" onclick="openPreview('images/app-04-product.png', '04. Product Details Screen')">
+            <span class="screen-step">04</span>
+            <div class="phone-frame">
+              <img src="images/app-04-product.png" alt="04. Product Details Screen">
+            </div>
+            <div class="screen-name">Product Details</div>
+          </div>
+
+          <!-- 05. Wishlist -->
+          <div class="screen-card" onclick="openPreview('images/app-05-wishlist.png', '05. Wishlist Screen')">
+            <span class="screen-step">05</span>
+            <div class="phone-frame">
+              <img src="images/app-05-wishlist.png" alt="05. Wishlist Screen">
+            </div>
+            <div class="screen-name">Wishlist</div>
+          </div>
+
+          <!-- 06. My Cart -->
+          <div class="screen-card" onclick="openPreview('images/app-06-cart.png', '06. My Shopping Cart Screen')">
+            <span class="screen-step">06</span>
+            <div class="phone-frame">
+              <img src="images/app-06-cart.png" alt="06. My Cart Screen">
+            </div>
+            <div class="screen-name">My Cart</div>
+          </div>
+
+          <!-- 07. Order Details -->
+          <div class="screen-card" onclick="openPreview('images/app-08-order-details.png', '07. Order Details & Summary Screen')">
+            <span class="screen-step">07</span>
+            <div class="phone-frame">
+              <img src="images/app-08-order-details.png" alt="07. Order Details Screen">
+            </div>
+            <div class="screen-name">Order Details</div>
+          </div>
+
+          <!-- 08. Add Address -->
+          <div class="screen-card" onclick="openPreview('images/app-07-address.png', '08. Add Delivery Address Screen')">
+            <span class="screen-step">08</span>
+            <div class="phone-frame">
+              <img src="images/app-07-address.png" alt="08. Add Address Screen">
+            </div>
+            <div class="screen-name">Add Address</div>
+          </div>
+
+          <!-- 09. Payment -->
+          <div class="screen-card" onclick="openPreview('images/app-09-payment.png', '09. Payment Options Screen')">
+            <span class="screen-step">09</span>
+            <div class="phone-frame">
+              <img src="images/app-09-payment.png" alt="09. Payment Screen">
+            </div>
+            <div class="screen-name">Payment</div>
+          </div>
+
+          <!-- 10. Order Confirmed -->
+          <div class="screen-card" onclick="openPreview('images/app-10-confirmed.png', '10. Order Confirmed Screen')">
+            <span class="screen-step">10</span>
+            <div class="phone-frame">
+              <img src="images/app-10-confirmed.png" alt="10. Order Confirmed Screen">
+            </div>
+            <div class="screen-name">Order Confirmed</div>
+          </div>
+
+          <!-- 11. Track Order -->
+          <div class="screen-card" onclick="openPreview('images/app-11-track.png', '11. Live Track Order Screen')">
+            <span class="screen-step">11</span>
+            <div class="phone-frame">
+              <img src="images/app-11-track.png" alt="11. Track Order Screen">
+            </div>
+            <div class="screen-name">Track Order</div>
+          </div>
+
+          <!-- 12. My Orders -->
+          <div class="screen-card" onclick="openPreview('images/app-12-my-orders.png', '12. My Orders History Screen')">
+            <span class="screen-step">12</span>
+            <div class="phone-frame">
+              <img src="images/app-12-my-orders.png" alt="12. My Orders Screen">
+            </div>
+            <div class="screen-name">My Orders</div>
+          </div>
+
+          <!-- 13. Account -->
+          <div class="screen-card" onclick="openPreview('images/app-13-account.png', '13. Account & Profile Screen')">
+            <span class="screen-step">13</span>
+            <div class="phone-frame">
+              <img src="images/app-13-account.png" alt="13. Account Screen">
+            </div>
+            <div class="screen-name">Account</div>
+          </div>
         </div>
       </div>
     </div>
@@ -882,13 +1116,12 @@
     <div class="container footer-inner">
       <div>
         <h3>Let's build something great together</h3>
-        <p>Open to UI/UX Design & Frontend Development internships and entry-level roles and work</p>
+        <p>Open to UI/UX Design & Frontend Development internships and entry-level roles.</p>
       </div>
       <div class="social-links">
-        <!-- Replace # with your actual profile links -->
         <a href="https://linkedin.com" target="_blank">LinkedIn ↗</a>
         <a href="https://github.com" target="_blank">GitHub ↗</a>
-        <!-- <a href="https://behance.net" target="_blank">Behance ↗</a>-->
+        <a href="https://behance.net" target="_blank">Behance ↗</a>
       </div>
     </div>
   </footer>
@@ -918,6 +1151,10 @@
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') closePreview();
     });
+
+    function scrollScreens(amount) {
+      document.getElementById('screensTrack').scrollBy({ left: amount, behavior: 'smooth' });
+    }
 
     function filterItems(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
